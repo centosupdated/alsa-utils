@@ -1,24 +1,24 @@
-%define   baseversion	1.0.27
-%define   fixversion	.2
+%define   baseversion	1.0.28
+#define   fixversion	.1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 5%{?dist}
+Release: 4%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
 Source:  ftp://ftp.alsa-project.org/pub/utils/alsa-utils-%{version}.tar.bz2
 Source4: alsaunmute
 Source5: alsaunmute.1
-Source6: alsa-info.sh
 Source7: alsa-delay
 Source10: alsa.rules
 Source11: alsactl.conf
 Source20: alsa-restore.service
 Source21: alsa-store.service
 Source22: alsa-state.service
-Patch0:	alsaloop-syslog.patch
+Patch0:	alsa-utils-1.0.28-post.patch
+Patch1: alsa-utils-1.0.28-duration.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: alsa-lib-devel >= %{baseversion}
 BuildRequires: libsamplerate-devel
@@ -37,7 +37,8 @@ Architecture (ALSA).
 
 %prep
 %setup -q -n %{name}-%{version}
-%patch0 -p1 -b .alsaloop-syslog
+%patch0 -p1 -b .post
+%patch1 -p1 -b .duration
 
 %build
 %configure CFLAGS="$RPM_OPT_FLAGS -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" --disable-alsaconf \
@@ -79,8 +80,9 @@ install -p -m 644 %{SOURCE11} %{buildroot}/etc/alsa
 mkdir -p -m 755 %{buildroot}/var/lib/alsa
 
 # Install alsa-info.sh script
-install -p -m 755 %{SOURCE6} %{buildroot}/usr/bin/alsa-info
-ln -s alsa-info %{buildroot}/usr/bin/alsa-info.sh
+rm -f %{buildroot}/usr/sbin/alsa-info.sh
+install -p -m 755 $RPM_BUILD_DIR/%{name}-%{version}/alsa-info/alsa-info.sh %{buildroot}/usr/sbin/alsa-info
+ln -s alsa-info %{buildroot}/usr/sbin/alsa-info.sh
 
 # Install alsa-delay script
 install -p -m 755 %{SOURCE7} %{buildroot}/usr/bin/alsa-delay
@@ -120,6 +122,20 @@ if [ -s /etc/asound.state -a ! -s /var/lib/alsa/asound.state ] ; then
 fi
 
 %changelog
+* Fri Dec 12 2014 Jaroslav Kysela <jkysela@redhat.com> - 1.0.28-4
+- Fixed aplay -d regression
+- Resolves: rhbz#1172189
+
+* Wed Sep 24 2014 Jaroslav Kysela <jkysela@redhat.com> - 1.0.28-3
+- alsactl locking fixes, coverity fixes
+
+* Tue Sep 23 2014 Jaroslav Kysela <jkysela@redhat.com> - 1.0.28-2
+- Fixes for alsa-info.sh
+
+* Mon Sep 15 2014 Jaroslav Kysela <jkysela@redhat.com> - 1.0.28-1
+- Updated to 1.0.28
+- Resolves: rhbz#1112206
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.0.27.2-5
 - Mass rebuild 2014-01-24
 
