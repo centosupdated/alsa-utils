@@ -1,10 +1,10 @@
-%define   baseversion	1.0.28
+%define   baseversion	1.1.1
 #define   fixversion	.1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 4%{?dist}
+Release: 1%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
@@ -12,13 +12,13 @@ Source:  ftp://ftp.alsa-project.org/pub/utils/alsa-utils-%{version}.tar.bz2
 Source4: alsaunmute
 Source5: alsaunmute.1
 Source7: alsa-delay
+Source8: alsa-delay.1
 Source10: alsa.rules
 Source11: alsactl.conf
 Source20: alsa-restore.service
 Source21: alsa-store.service
 Source22: alsa-state.service
-Patch0:	alsa-utils-1.0.28-post.patch
-Patch1: alsa-utils-1.0.28-duration.patch
+Patch0:	alsa-utils-1.1.1-post.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: alsa-lib-devel >= %{baseversion}
 BuildRequires: libsamplerate-devel
@@ -38,7 +38,6 @@ Architecture (ALSA).
 %prep
 %setup -q -n %{name}-%{version}
 %patch0 -p1 -b .post
-%patch1 -p1 -b .duration
 
 %build
 %configure CFLAGS="$RPM_OPT_FLAGS -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" --disable-alsaconf \
@@ -86,6 +85,7 @@ ln -s alsa-info %{buildroot}/usr/sbin/alsa-info.sh
 
 # Install alsa-delay script
 install -p -m 755 %{SOURCE7} %{buildroot}/usr/bin/alsa-delay
+install -p -m 644 %{SOURCE8} %{buildroot}/%{_mandir}/man1/alsa-delay.1
 
 %files -f %{name}.lang
 %defattr(-,root,root,-)
@@ -94,7 +94,6 @@ install -p -m 755 %{SOURCE7} %{buildroot}/usr/bin/alsa-delay
 %{_prefix}/lib/udev/rules.d/*
 %{_unitdir}/*
 %{_unitdir}/basic.target.wants/*
-%{_unitdir}/shutdown.target.wants/*
 %{_prefix}/lib/alsa/init/*
 %{_bindir}/*
 %{_sbindir}/*
@@ -122,6 +121,11 @@ if [ -s /etc/asound.state -a ! -s /var/lib/alsa/asound.state ] ; then
 fi
 
 %changelog
+* Mon Jun  6 2016 Jaroslav Kysela <jkysela@redhat.com> - 1.1.1-1
+- Updated to 1.1.1
+- Add alsa-delay man page
+- Resolves: rhbz#1264129
+
 * Fri Dec 12 2014 Jaroslav Kysela <jkysela@redhat.com> - 1.0.28-4
 - Fixed aplay -d regression
 - Resolves: rhbz#1172189
@@ -346,7 +350,7 @@ fi
 - added more funcionality to salsa (save/load sound settings),
   moved volume settings to /etc/alsa/
 
-* Thu Apr 10 2007 Martin Stransky <stransky@redhat.com> 1.0.14-0.4.rc2
+* Tue Apr 10 2007 Martin Stransky <stransky@redhat.com> 1.0.14-0.4.rc2
 - added support for large files
 - minor fix in alsaunmute
 - fixed #209239 - alsaconf: Stale language-dependent files
