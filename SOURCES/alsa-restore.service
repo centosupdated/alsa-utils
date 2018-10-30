@@ -6,11 +6,11 @@
 [Unit]
 Description=Save/Restore Sound Card State
 ConditionPathExists=!/etc/alsa/state-daemon.conf
-After=alsa-state.service
+ConditionPathExistsGlob=/dev/snd/control*
+ConditionPathExists=/var/lib/alsa/asound.state
 
 [Service]
 Type=oneshot
 RemainAfterExit=true
 ExecStart=-/sbin/alsactl -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf --initfile=/lib/alsa/init/00main restore
 ExecStop=/sbin/alsactl -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf store
-StandardOutput=syslog

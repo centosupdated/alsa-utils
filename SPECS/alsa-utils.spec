@@ -1,10 +1,10 @@
-%define   baseversion	1.1.3
-#define   fixversion	.1
+%define  baseversion  1.1.6
+#define  fixversion   .1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 2%{?dist}
+Release: 1%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
@@ -16,9 +16,8 @@ Source8: alsa-delay.1
 Source10: alsa.rules
 Source11: alsactl.conf
 Source20: alsa-restore.service
-Source21: alsa-store.service
 Source22: alsa-state.service
-Patch0:	alsa-utils-1.1.3-post.patch
+Patch0:  alsa-utils-1.1.6-post.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: alsa-lib-devel >= %{baseversion}
 BuildRequires: libsamplerate-devel
@@ -55,7 +54,6 @@ mkdir -p $RPM_BUILD_ROOT/%{_prefix}/lib/udev/rules.d
 install -p -m 644 %{SOURCE10} $RPM_BUILD_ROOT/%{_prefix}/lib/udev/rules.d/90-alsa-restore.rules
 mkdir -p $RPM_BUILD_ROOT/%{_unitdir}
 install -p -m 644 %{SOURCE20} $RPM_BUILD_ROOT/%{_unitdir}/alsa-restore.service
-install -p -m 644 %{SOURCE21} $RPM_BUILD_ROOT/%{_unitdir}/alsa-store.service
 install -p -m 644 %{SOURCE22} $RPM_BUILD_ROOT/%{_unitdir}/alsa-state.service
 
 # Install support utilities
@@ -93,7 +91,7 @@ install -p -m 644 %{SOURCE8} %{buildroot}/%{_mandir}/man1/alsa-delay.1
 %config /etc/alsa/*
 %{_prefix}/lib/udev/rules.d/*
 %{_unitdir}/*
-%{_unitdir}/basic.target.wants/*
+%{_unitdir}/sound.target.wants/*
 %{_prefix}/lib/alsa/init/*
 %{_bindir}/*
 %{_sbindir}/*
@@ -109,7 +107,7 @@ install -p -m 644 %{SOURCE8} %{buildroot}/%{_mandir}/man1/alsa-delay.1
 if [ ! -r /lib/systemd/system/alsa-state.service ]; then
   [ -d /etc/alsa ] || mkdir -m 0755 /etc/alsa
   echo "# Remove this file to disable the alsactl daemon mode" > \
-						/etc/alsa/state-daemon.conf
+    /etc/alsa/state-daemon.conf
 fi
 
 %post
@@ -121,6 +119,10 @@ if [ -s /etc/asound.state -a ! -s /var/lib/alsa/asound.state ] ; then
 fi
 
 %changelog
+* Tue May 22 2018 Jaroslav Kysela <jkysela@redhat.com> - 1.1.6-1
+- Updated to 1.1.6
+- Resolves: rhbz#1578685
+
 * Fri Mar 24 2017 Jaroslav Kysela <jkysela@redhat.com> - 1.1.3-2
 - Updated to 1.1.3
 - Resolves: rhbz#1399509
@@ -267,7 +269,7 @@ fi
 - updated alsa-info.sh to 0.4.54
 
 * Wed Feb 04 2009 Jaroslav Kysela <jkysela@redhat.com> 1.0.19-2
-- add %dir directive for /lib/alsa and /lib/alsa/init directories (bz#483324)
+- add dir directive for /lib/alsa and /lib/alsa/init directories (bz#483324)
 
 * Tue Jan 20 2009 Jaroslav Kysela <jkysela@redhat.com> 1.0.19-1
 - updated to 1.0.19 final
@@ -284,7 +286,7 @@ fi
 
 * Thu Sep 18 2008 Jaroslav Kysela <jkysela@redhat.com> 1.0.18-2.rc3
 - fixed /lib/alsa/init path for x86_64 (was /lib64/alsa/init)
-- added /etc/alsa/asound.state -> /etc/asound.state shift to %post section
+- added /etc/alsa/asound.state -> /etc/asound.state shift to post section
 - fix udev rules (ommited /dev/ prefix for the alsactl utility)
 - added --ignore option for alsactl (added also to upstream)
 
