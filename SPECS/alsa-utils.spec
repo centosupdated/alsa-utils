@@ -1,10 +1,10 @@
-%define  baseversion  1.1.6
+%define  baseversion  1.1.8
 #define  fixversion   .1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
@@ -17,7 +17,7 @@ Source10: alsa.rules
 Source11: alsactl.conf
 Source20: alsa-restore.service
 Source22: alsa-state.service
-Patch0:  alsa-utils-1.1.6-post.patch
+Patch0:  alsa-utils-1.1.8-post.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: alsa-lib-devel >= %{baseversion}
 BuildRequires: libsamplerate-devel
@@ -87,7 +87,7 @@ install -p -m 644 %{SOURCE8} %{buildroot}/%{_mandir}/man1/alsa-delay.1
 
 %files -f %{name}.lang
 %defattr(-,root,root,-)
-%doc COPYING ChangeLog README TODO
+%doc COPYING ChangeLog README.md TODO
 %config /etc/alsa/*
 %{_prefix}/lib/udev/rules.d/*
 %{_unitdir}/*
@@ -119,6 +119,10 @@ if [ -s /etc/asound.state -a ! -s /var/lib/alsa/asound.state ] ; then
 fi
 
 %changelog
+* Wed Mar 13 2019 Jaroslav Kysela <jkysela@redhat.com> - 1.1.8-2
+- Updated to 1.1.8
+- Resolves: rhbz#1658086
+
 * Tue May 22 2018 Jaroslav Kysela <jkysela@redhat.com> - 1.1.6-1
 - Updated to 1.1.6
 - Resolves: rhbz#1578685
