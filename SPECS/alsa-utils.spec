@@ -1,4 +1,4 @@
-%define   baseversion     1.2.3
+%define   baseversion     1.2.4
 #define   fixversion      .2
 %global   _hardened_build 1
 
