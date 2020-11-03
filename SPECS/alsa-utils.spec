@@ -1,11 +1,11 @@
-%define   baseversion     1.2.1
+%define   baseversion     1.2.3
 #define   fixversion      .2
 %global   _hardened_build 1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 2%{?dist}
+Release: 1%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
@@ -79,8 +79,6 @@ make install DESTDIR=%{buildroot}
 # Install ALSA udev rules
 mkdir -p %{buildroot}/%{_prefix}/lib/udev/rules.d
 install -p -m 644 %{SOURCE10} %{buildroot}/%{_prefix}/lib/udev/rules.d/90-alsa-restore.rules
-sed -e 's,@bindir@,%{_bindir},g' alsaucm/89-alsa-ucm.rules.in > alsaucm/89-alsa-ucm.rules
-install -p -m 644 alsaucm/89-alsa-ucm.rules %{buildroot}/%{_prefix}/lib/udev/rules.d/89-alsa-ucm.rules
 mkdir -p %{buildroot}/%{_unitdir}
 install -p -m 644 %{SOURCE20} %{buildroot}/%{_unitdir}/alsa-restore.service
 install -p -m 644 %{SOURCE22} %{buildroot}/%{_unitdir}/alsa-state.service
@@ -109,7 +107,6 @@ mkdir -p -m 755 %{buildroot}/var/lib/alsa
 %doc COPYING ChangeLog README.md TODO
 %config /etc/alsa/*
 %{_prefix}/lib/udev/rules.d/*
-%exclude %{_prefix}/lib/udev/rules.d/*alsa-ucm*
 %{_unitdir}/*
 %{_unitdir}/sound.target.wants/*
 %{_prefix}/lib/alsa/init/*
@@ -158,7 +155,6 @@ mkdir -p -m 755 %{buildroot}/var/lib/alsa
 %dir /var/lib/alsa/
 
 %files -n alsa-ucm-utils
-%{_prefix}/lib/udev/rules.d/*alsa-ucm*
 %{_bindir}/alsaucm
 %{_mandir}/man1/alsaucm.1.gz
 
@@ -194,6 +190,9 @@ fi
 %systemd_postun_with_restart alsa-state.service
 
 %changelog
+* Mon Jun  8 2020 Jaroslav Kysela <perex@perex.cz> - 1.2.3-1
+- Updated to 1.2.3
+
 * Fri Nov 15 2019 Jaroslav Kysela <perex@perex.cz> - 1.2.1-2
 - Updated to 1.2.1
 
