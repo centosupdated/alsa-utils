@@ -1,4 +1,4 @@
-%define   baseversion     1.2.4
+%define   baseversion     1.2.5
 #define   fixversion      .2
 %global   _hardened_build 1
 
@@ -192,6 +192,9 @@ fi
 %systemd_postun_with_restart alsa-state.service
 
 %changelog
+* Thu Jun  3 2021 Jaroslav Kysela <perex@perex.cz> - 1.2.5-2
+- Updated to 1.2.5
+
 * Mon Jun  8 2020 Jaroslav Kysela <perex@perex.cz> - 1.2.4-2
 - Updated to 1.2.4
 - Apply fixes from recent upstream
