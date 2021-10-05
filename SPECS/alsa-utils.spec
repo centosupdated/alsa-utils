@@ -1,11 +1,11 @@
-%define   baseversion     1.2.4
+%define   baseversion     1.2.5
 #define   fixversion      .2
 %global   _hardened_build 1
 
 Summary: Advanced Linux Sound Architecture (ALSA) utilities
 Name:    alsa-utils
 Version: %{baseversion}%{?fixversion}
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv2+
 Group:   Applications/Multimedia
 URL:     http://www.alsa-project.org/
@@ -192,6 +192,9 @@ fi
 %systemd_postun_with_restart alsa-state.service
 
 %changelog
+* Mon Jun 14 2021 Jaroslav Kysela <perex@perex.cz> - 1.2.5-3
+- Updated to 1.2.5
+
 * Mon Jun  8 2020 Jaroslav Kysela <perex@perex.cz> - 1.2.4-2
 - Updated to 1.2.4
 - Apply fixes from recent upstream
