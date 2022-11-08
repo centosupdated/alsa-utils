@@ -1,4 +1,4 @@
-%define   baseversion     1.2.6
+%define   baseversion     1.2.7
 #define   fixversion      .2
 %global   _hardened_build 1
 
@@ -105,8 +105,10 @@ install -p -m 644 %{SOURCE11} %{buildroot}/etc/alsa
 # Create /var/lib/alsa tree
 mkdir -p -m 755 %{buildroot}/var/lib/alsa
 
+find %{buildroot} -name "*.la" -exec rm {} \;
+
 %files -f %{name}.lang
-%doc COPYING ChangeLog README.md TODO
+%doc COPYING ChangeLog README.md TODO alsamixer/alsamixer.rc.example
 %config /etc/alsa/*
 %{_prefix}/lib/udev/rules.d/*
 %{_unitdir}/*
@@ -163,6 +165,7 @@ mkdir -p -m 755 %{buildroot}/var/lib/alsa
 %files -n alsa-topology-utils
 %{_bindir}/alsatplg
 %{_mandir}/man1/alsatplg.1.gz
+%{_libdir}/alsa-topology/libalsatplg_module_*
 
 %files alsabat
 %{_bindir}/alsabat
@@ -192,6 +195,9 @@ fi
 %systemd_postun_with_restart alsa-state.service
 
 %changelog
+* Fri Jul  8 2022 Jaroslav Kysela <perex@perex.cz> - 1.2.7-1
+* Updated to 1.2.7
+
 * Mon Dec 20 2021 Jaroslav Kysela <perex@perex.cz> - 1.2.6-1
 * Updated to 1.2.6
 
