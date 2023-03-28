@@ -1,4 +1,4 @@
-%define   baseversion     1.2.7
+%define   baseversion     1.2.8
 #define   fixversion      .2
 %global   _hardened_build 1
 
@@ -197,6 +197,9 @@ fi
 %systemd_postun_with_restart alsa-state.service
 
 %changelog
+* Tue Oct 25 2022 Jaroslav Kysela <perex@perex.cz> - 1.2.8-1
+* Updated to 1.2.8
+
 * Fri Jul  8 2022 Jaroslav Kysela <perex@perex.cz> - 1.2.7-1
 * Updated to 1.2.7
 
